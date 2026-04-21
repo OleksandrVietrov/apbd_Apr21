@@ -1,0 +1,91 @@
+@Apr_21_2_HostAddress = http://localhost:5088
+
+GET {{Apr_21_2_HostAddress}}/api/rooms
+Accept: application/json
+
+###
+
+GET {{Apr_21_2_HostAddress}}/api/rooms/1
+Accept: application/json
+
+###
+
+GET {{Apr_21_2_HostAddress}}/api/rooms/building/A
+Accept: application/json
+
+###
+
+GET {{Apr_21_2_HostAddress}}/api/rooms?minCapacity=20&hasProjector=true&activeOnly=true
+Accept: application/json
+
+###
+
+POST {{Apr_21_2_HostAddress}}/api/rooms
+Content-Type: application/json
+
+{
+  "name": "Lab 204",
+  "buildingCode": "B",
+  "floor": 2,
+  "capacity": 24,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###
+
+PUT {{Apr_21_2_HostAddress}}/api/rooms/3
+Content-Type: application/json
+
+{
+  "name": "Seminar Room 306",
+  "buildingCode": "B",
+  "floor": 3,
+  "capacity": 25,
+  "hasProjector": true,
+  "isActive": true
+}
+
+###
+
+GET {{Apr_21_2_HostAddress}}/api/reservations
+Accept: application/json
+
+###
+
+GET {{Apr_21_2_HostAddress}}/api/reservations?date=2026-05-10&status=confirmed&roomId=1
+Accept: application/json
+
+###
+
+POST {{Apr_21_2_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 3,
+  "organizerName": "Karolina Mazur",
+  "topic": "Networking Consultation",
+  "date": "2026-05-11",
+  "startTime": "10:00:00",
+  "endTime": "11:30:00",
+  "status": "confirmed"
+}
+
+###
+
+POST {{Apr_21_2_HostAddress}}/api/reservations
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "organizerName": "Test User",
+  "topic": "Overlapping Meeting",
+  "date": "2026-05-10",
+  "startTime": "09:00:00",
+  "endTime": "09:30:00",
+  "status": "planned"
+}
+
+###
+
+DELETE {{Apr_21_2_HostAddress}}/api/reservations/5
